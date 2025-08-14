@@ -81,7 +81,6 @@ def build_model(df, block):
     X_train_scaled = scaler.fit_transform(X_train)
     X_test_scaled = scaler.transform(X_test)
 
-    # Điều chỉnh Random Forest để tránh dự đoán cực đoan
     model = RandomForestClassifier(n_estimators=500, min_samples_split=5, min_samples_leaf=2, random_state=42)
     model.fit(X_train_scaled, y_train)
 
@@ -103,10 +102,10 @@ def predict_pass(model, scaler, new_data):
 
     # Tính xác suất tuyến tính dựa trên trung bình
     # Trung bình từ 0 đến 10, xác suất từ 0% đến 100%
-    linear_probability = avg_score / 10  # Tỷ lệ từ 0.0 đến 1.0
-    linear_probability = max(0.0, min(1.0, linear_probability))  # Giới hạn trong [0, 1]
+    linear_probability = avg_score / 10
+    linear_probability = max(0.0, min(1.0, linear_probability))
 
-    # Kết hợp xác suất từ mô hình và tuyến tính (trọng số 0.5 - 0.5)
+    # Kết hợp xác suất từ mô hình và tuyến tính
     final_probability = (model_probability + linear_probability) / 2
     prediction = final_probability >= 0.5
 
